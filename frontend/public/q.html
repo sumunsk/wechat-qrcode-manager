@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>扫码加入微信群</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+    .qrcode-container {
+      width: 280px;
+      height: 280px;
+      margin: 20px auto;
+      border: 2px dashed #ddd;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #fafafa;
+    }
+    .qrcode-container img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 10px;
+    }
+    .loading { color: #999; font-size: 16px; }
+    .error {
+      color: #e74c3c;
+      font-size: 14px;
+      padding: 20px;
+    }
+    .tip {
+      color: #666;
+      font-size: 14px;
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+    .expired-notice {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 15px;
+      color: #856404;
+      font-size: 13px;
+    }
+    .refresh-btn {
+      margin-top: 20px;
+      padding: 10px 30px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: transform 0.2s;
+    }
+    .refresh-btn:hover {
+      transform: scale(1.05);
+    }
+    .group-name {
+      color: #667eea;
+      font-weight: 500;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .loading { animation: pulse 1.5s infinite; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>扫码加入 <span class="group-name" id="groupName">微信群</span></h1>
+    <div class="qrcode-container" id="qrcodeContainer">
+      <span class="loading">加载中...</span>
+    </div>
+    <p class="tip">使用微信扫一扫，即可加入群聊</p>
+    <div id="expiredNotice" class="expired-notice" style="display: none;">
+      ⚠️ 二维码已过期，请联系管理员更新
+    </div>
+    <button class="refresh-btn" onclick="loadQRCode()">刷新二维码</button>
+  </div>
+
+  <script>
+    // 从 URL 获取群组 ID
+    const groupId = window.location.pathname.split('/q/')[1]?.replace('/', '') || 'default';
+
+    async function loadQRCode() {
+      const container = document.getElementById('qrcodeContainer');
+      const groupNameEl = document.getElementById('groupName');
+      const expiredNotice = document.getElementById('expiredNotice');
+
+      container.innerHTML = '<span class="loading">加载中...</span>';
+      expiredNotice.style.display = 'none';
+
+      try {
+        // 先获取群组信息
+        const infoRes = await fetch(`/api/qrcode/${groupId}/info`);
+        const infoData = await infoRes.json();
+
+        if (infoData.success && infoData.data) {
+          groupNameEl.textContent = infoData.data.groupName || '微信群';
+
+          if (infoData.data.isExpired) {
+            container.innerHTML = '<span class="error">二维码已过期</span>';
+            expiredNotice.style.display = 'block';
+            return;
+          }
+        }
+
+        // 加载二维码图片
+        const response = await fetch(`/api/qrcode/${groupId}?t=${Date.now()}`);
+
+        if (response.ok) {
+          const blob = await response.blob();
+          const url = URL.createObjectURL(blob);
+          container.innerHTML = `<img src="${url}" alt="微信群二维码" />`;
+        } else {
+          const error = await response.json();
+          container.innerHTML = `<span class="error">${error.message || '二维码暂未上传'}</span>`;
+        }
+      } catch (error) {
+        container.innerHTML = '<span class="error">加载失败，请稍后重试</span>';
+      }
+    }
+
+    // 页面加载时获取二维码
+    loadQRCode();
+
+    // 每5分钟自动刷新
+    setInterval(loadQRCode, 5 * 60 * 1000);
+  </script>
+</body>
+</html>
