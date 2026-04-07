@@ -4,205 +4,400 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>管理后台 - 微信群二维码管理</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #667eea;
-      --primary-dark: #5568d3;
-      --success: #27ae60;
-      --warning: #f39c12;
-      --danger: #e74c3c;
-      --text: #333;
-      --text-light: #666;
-      --border: #eee;
-      --bg: #f5f7fa;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg);
-      min-height: 100vh;
+      --primary-dark: #5a6fd6;
+      --secondary: #764ba2;
+      --accent: #f093fb;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --text-lighter: #94a3b8;
+      --border: #e2e8f0;
+      --white: #ffffff;
+      --sidebar-width: 260px;
     }
 
-    /* 登录页面 */
-    .login-container {
-      display: flex;
-      justify-content: center;
-      align-items: center;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       min-height: 100vh;
-      background: linear-gradient(135deg, var(--primary) 0%, #764ba2 100%);
-    }
-    .login-card {
-      background: white;
-      padding: 50px 40px;
-      border-radius: 20px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-      width: 100%;
-      max-width: 400px;
-    }
-    .login-card h2 {
-      text-align: center;
-      margin-bottom: 30px;
+      background: #f5f7fa;
       color: var(--text);
     }
+
+    /* ========== 登录页面 ========== */
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--white);
+      border-radius: 20px;
+      padding: 48px 40px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .login-logo {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 24px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+
+    .login-title {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 32px;
+      color: var(--text);
+    }
+
     .form-group {
       margin-bottom: 20px;
     }
+
     .form-group label {
       display: block;
-      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 500;
       color: var(--text-light);
-      font-size: 14px;
+      margin-bottom: 8px;
     }
-    .form-group input, .form-group textarea {
+
+    .form-input {
       width: 100%;
-      padding: 12px 16px;
-      border: 2px solid var(--border);
+      padding: 14px 18px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       border-radius: 10px;
-      font-size: 16px;
-      transition: border-color 0.2s;
+      font-size: 15px;
+      color: var(--text);
+      transition: all 0.2s ease;
     }
-    .form-group input:focus, .form-group textarea:focus {
+
+    .form-input:focus {
       outline: none;
       border-color: var(--primary);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
     }
+
+    .form-input::placeholder {
+      color: #94a3b8;
+    }
+
+    textarea.form-input {
+      resize: vertical;
+      min-height: 80px;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 24px;
+      gap: 8px;
+      padding: 14px 28px;
       border: none;
-      border-radius: 10px;
-      font-size: 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.3s ease;
       text-decoration: none;
     }
+
     .btn-primary {
-      background: linear-gradient(135deg, var(--primary) 0%, #764ba2 100%);
-      color: white;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.35);
     }
+
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+      box-shadow: 0 12px 35px rgba(102, 126, 234, 0.45);
     }
-    .btn-block { width: 100%; }
-    .btn-sm { padding: 8px 16px; font-size: 14px; }
-    .btn-danger { background: var(--danger); color: white; }
-    .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
-    .error-msg { color: var(--danger); font-size: 14px; margin-top: 10px; text-align: center; }
 
-    /* 管理面板 */
-    .admin-container { display: none; }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-block { width: 100%; }
+
+    .btn-sm {
+      padding: 10px 18px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, var(--danger), #dc2626);
+      color: var(--white);
+    }
+
+    .error-msg {
+      text-align: center;
+      color: var(--danger);
+      font-size: 14px;
+      margin-top: 16px;
+    }
+
+    /* ========== 管理面板 ========== */
+    .admin-panel {
+      display: none;
+      min-height: 100vh;
+    }
+
+    /* 侧边栏 */
     .sidebar {
       position: fixed;
       left: 0;
       top: 0;
-      width: 240px;
+      width: var(--sidebar-width);
       height: 100vh;
-      background: white;
-      box-shadow: 2px 0 10px rgba(0,0,0,0.1);
-      padding: 20px;
+      background: #1e293b;
+      border-right: 1px solid #334155;
+      padding: 24px 16px;
+      z-index: 100;
     }
+
     .sidebar-logo {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--primary);
-      padding: 10px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
     }
+
+    .sidebar-logo-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .sidebar-logo-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
     .nav-item {
       display: flex;
       align-items: center;
-      padding: 12px 16px;
-      color: var(--text-light);
+      gap: 12px;
+      padding: 14px 16px;
+      color: #94a3b8;
       text-decoration: none;
       border-radius: 10px;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.2s ease;
     }
-    .nav-item:hover, .nav-item.active {
-      background: var(--primary);
-      color: white;
+
+    .nav-item:hover {
+      background: #334155;
+      color: var(--white);
     }
-    .nav-item-icon { margin-right: 12px; font-size: 18px; }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+    }
+
+    .nav-icon {
+      font-size: 18px;
+    }
+
+    /* 主内容区 */
     .main-content {
-      margin-left: 260px;
-      padding: 30px;
+      margin-left: var(--sidebar-width);
+      padding: 32px;
+      min-height: 100vh;
     }
+
     .page-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 30px;
-    }
-    .page-title { font-size: 24px; color: var(--text); }
-    .card {
-      background: white;
-      border-radius: 15px;
-      padding: 25px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-      margin-bottom: 20px;
-    }
-    .card-title {
-      font-size: 16px;
-      color: var(--text);
-      margin-bottom: 20px;
-      padding-bottom: 15px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
     }
 
-    /* 群组列表 */
+    .page-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* 卡片 */
+    .card {
+      background: var(--white);
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    /* 群组网格 */
     .group-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
     }
+
     .group-card {
-      background: white;
-      border-radius: 15px;
-      padding: 25px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-      transition: transform 0.2s, box-shadow 0.2s;
+      background: var(--white);
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 28px;
+      transition: all 0.2s ease;
     }
+
     .group-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-color: var(--primary);
     }
-    .group-name { font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
-    .group-id { font-size: 12px; color: var(--text-light); margin-bottom: 15px; }
-    .group-stats {
+
+    .group-header {
       display: flex;
-      gap: 20px;
-      margin-bottom: 15px;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
     }
-    .stat-item { text-align: center; }
-    .stat-value { font-size: 24px; font-weight: 700; color: var(--primary); }
-    .stat-label { font-size: 12px; color: var(--text-light); }
+
+    .group-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .group-id {
+      font-size: 12px;
+      color: var(--text-light);
+      font-family: monospace;
+    }
+
     .expire-badge {
-      display: inline-block;
-      padding: 4px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
       border-radius: 20px;
       font-size: 12px;
       font-weight: 500;
     }
-    .expire-ok { background: #e8f5e9; color: var(--success); }
-    .expire-warning { background: #fff3cd; color: #856404; }
-    .expire-danger { background: #ffebee; color: var(--danger); }
-    .group-actions { margin-top: 15px; display: flex; gap: 10px; }
-    .qr-preview {
-      width: 150px;
-      height: 150px;
-      border: 2px dashed var(--border);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 15px auto;
-      overflow: hidden;
+
+    .expire-ok {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
     }
-    .qr-preview img { max-width: 100%; max-height: 100%; }
+
+    .expire-warning {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+    }
+
+    .expire-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+    }
+
+    .group-stats {
+      display: flex;
+      gap: 32px;
+      margin: 20px 0;
+      padding: 16px 0;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    .group-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .group-link {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .group-link p {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-bottom: 8px;
+    }
+
+    .group-link code {
+      display: block;
+      font-size: 12px;
+      color: var(--text);
+      word-break: break-all;
+      margin-bottom: 12px;
+    }
 
     /* 模态框 */
     .modal {
@@ -212,95 +407,226 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(0,0,0,0.5);
+      background: rgba(0, 0, 0, 0.5);
       justify-content: center;
       align-items: center;
       z-index: 1000;
+      padding: 20px;
     }
-    .modal.show { display: flex; }
+
+    .modal.show {
+      display: flex;
+    }
+
     .modal-content {
-      background: white;
+      background: var(--white);
       border-radius: 20px;
-      padding: 30px;
+      padding: 32px;
       width: 100%;
-      max-width: 500px;
+      max-width: 480px;
       max-height: 90vh;
       overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
     }
+
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
-    .modal-title { font-size: 20px; font-weight: 600; }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
     .modal-close {
-      background: none;
+      width: 36px;
+      height: 36px;
+      background: #f1f5f9;
       border: none;
-      font-size: 24px;
+      border-radius: 10px;
+      color: #64748b;
+      font-size: 20px;
       cursor: pointer;
-      color: var(--text-light);
+      transition: all 0.2s ease;
     }
+
+    .modal-close:hover {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    /* 上传区域 */
     .upload-area {
-      border: 2px dashed var(--primary);
-      border-radius: 15px;
-      padding: 40px;
+      border: 2px dashed rgba(102, 126, 234, 0.5);
+      border-radius: 16px;
+      padding: 48px 32px;
       text-align: center;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: all 0.3s ease;
+      margin-top: 16px;
     }
-    .upload-area:hover { background: #f8f9ff; }
+
+    .upload-area:hover {
+      background: rgba(102, 126, 234, 0.1);
+      border-color: var(--primary);
+    }
+
+    .upload-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .upload-text {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .upload-hint {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
     .file-input { display: none; }
 
+    .upload-status {
+      text-align: center;
+      margin-top: 20px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .status-success {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+    }
+
+    .status-error {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+    }
+
     /* 统计图表 */
+    .stats-overview {
+      display: flex;
+      gap: 24px;
+    }
+
     .stats-chart {
-      height: 200px;
+      height: 180px;
       display: flex;
       align-items: flex-end;
-      gap: 5px;
+      gap: 6px;
       padding: 20px 0;
     }
+
     .chart-bar {
       flex: 1;
-      background: linear-gradient(to top, var(--primary), #764ba2);
-      border-radius: 4px 4px 0 0;
-      min-height: 5px;
+      background: linear-gradient(to top, var(--primary), var(--accent));
+      border-radius: 6px 6px 0 0;
+      min-height: 8px;
       position: relative;
+      transition: all 0.3s ease;
     }
+
+    .chart-bar:hover {
+      filter: brightness(1.2);
+    }
+
     .chart-bar:hover::after {
       content: attr(data-count);
       position: absolute;
-      top: -25px;
+      top: -28px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--text);
-      color: white;
-      padding: 4px 8px;
-      border-radius: 4px;
+      background: var(--white);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 6px;
       font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* 空状态 */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .empty-icon {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+
+    .empty-text {
+      color: var(--text-light);
+      margin-bottom: 24px;
     }
 
     /* 响应式 */
     @media (max-width: 768px) {
-      .sidebar { display: none; }
-      .main-content { margin-left: 0; }
-      .group-grid { grid-template-columns: 1fr; }
+      .sidebar {
+        display: none;
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 20px;
+      }
+
+      .group-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .group-actions {
+        flex-wrap: wrap;
+      }
+
+      .group-actions .btn {
+        flex: 1;
+        min-width: 100px;
+      }
+    }
+
+    /* 滚动条美化 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
     }
   </style>
 </head>
 <body>
   <!-- 登录页面 -->
-  <div class="login-container" id="loginPage">
+  <div class="login-page" id="loginPage">
     <div class="login-card">
-      <h2>🔐 管理员登录</h2>
+      <div class="login-logo">🔐</div>
+      <h2 class="login-title">管理员登录</h2>
       <form id="loginForm">
         <div class="form-group">
           <label>用户名</label>
-          <input type="text" id="username" required autocomplete="username">
+          <input type="text" class="form-input" id="username" required autocomplete="username" placeholder="请输入用户名">
         </div>
         <div class="form-group">
           <label>密码</label>
-          <input type="password" id="password" required autocomplete="current-password">
+          <input type="password" class="form-input" id="password" required autocomplete="current-password" placeholder="请输入密码">
         </div>
         <button type="submit" class="btn btn-primary btn-block">登录</button>
         <p class="error-msg" id="loginError"></p>
@@ -309,17 +635,23 @@
   </div>
 
   <!-- 管理面板 -->
-  <div class="admin-container" id="adminPanel">
+  <div class="admin-panel" id="adminPanel">
     <div class="sidebar">
-      <div class="sidebar-logo">🎯 二维码管理</div>
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">🎯</div>
+        <span class="sidebar-logo-text">二维码管理</span>
+      </div>
       <div class="nav-item active" data-page="groups">
-        <span class="nav-item-icon">📋</span> 群组管理
+        <span class="nav-icon">📋</span>
+        <span>群组管理</span>
       </div>
       <div class="nav-item" data-page="stats">
-        <span class="nav-item-icon">📊</span> 访问统计
+        <span class="nav-icon">📊</span>
+        <span>访问统计</span>
       </div>
       <div class="nav-item" onclick="logout()">
-        <span class="nav-item-icon">🚪</span> 退出登录
+        <span class="nav-icon">🚪</span>
+        <span>退出登录</span>
       </div>
     </div>
 
@@ -330,10 +662,7 @@
           <h1 class="page-title">群组管理</h1>
           <button class="btn btn-primary" onclick="showCreateGroupModal()">+ 创建群组</button>
         </div>
-
-        <div class="group-grid" id="groupGrid">
-          <!-- 群组卡片动态生成 -->
-        </div>
+        <div class="group-grid" id="groupGrid"></div>
       </div>
 
       <!-- 统计页面 -->
@@ -341,12 +670,10 @@
         <div class="page-header">
           <h1 class="page-title">访问统计</h1>
         </div>
-
         <div class="card">
           <div class="card-title">总览</div>
-          <div id="statsOverview"></div>
+          <div class="stats-overview" id="statsOverview"></div>
         </div>
-
         <div class="card">
           <div class="card-title">近30天访问趋势</div>
           <div class="stats-chart" id="statsChart"></div>
@@ -364,16 +691,16 @@
       </div>
       <form id="createGroupForm">
         <div class="form-group">
-          <label>群组ID（用于URL，只能包含字母、数字、下划线、短横线）</label>
-          <input type="text" id="newGroupId" required pattern="[a-zA-Z0-9_-]+">
+          <label>群组ID（用于URL）</label>
+          <input type="text" class="form-input" id="newGroupId" required pattern="[a-zA-Z0-9_-]+" placeholder="只能包含字母、数字、下划线、短横线">
         </div>
         <div class="form-group">
           <label>群组名称</label>
-          <input type="text" id="newGroupName" required>
+          <input type="text" class="form-input" id="newGroupName" required placeholder="请输入群组名称">
         </div>
         <div class="form-group">
           <label>描述（可选）</label>
-          <textarea id="newGroupDesc" rows="2"></textarea>
+          <textarea class="form-input" id="newGroupDesc" rows="2" placeholder="请输入群组描述"></textarea>
         </div>
         <button type="submit" class="btn btn-primary btn-block">创建</button>
       </form>
@@ -387,15 +714,16 @@
         <h3 class="modal-title">上传二维码</h3>
         <button class="modal-close" onclick="closeModal('uploadQRModal')">&times;</button>
       </div>
-      <p style="margin-bottom: 15px; color: var(--text-light);">
-        群组: <strong id="uploadGroupName"></strong>
+      <p style="color: var(--text-lighter); margin-bottom: 16px;">
+        群组: <strong style="color: var(--white);" id="uploadGroupName"></strong>
       </p>
       <div class="upload-area" onclick="document.getElementById('qrFileInput').click()">
-        <p>📁 点击选择二维码图片</p>
-        <p style="color: var(--text-light); font-size: 12px; margin-top: 10px;">支持 PNG、JPG、GIF、WEBP 格式</p>
+        <div class="upload-icon">📁</div>
+        <p class="upload-text">点击选择二维码图片</p>
+        <p class="upload-hint">支持 PNG、JPG、GIF、WEBP 格式</p>
       </div>
       <input type="file" id="qrFileInput" class="file-input" accept="image/*">
-      <p id="uploadStatus" style="margin-top: 15px; text-align: center;"></p>
+      <div id="uploadStatus"></div>
     </div>
   </div>
 
@@ -417,45 +745,26 @@
 
     // ============ 认证相关 ============
 
-    // 检查登录状态
     async function checkAuth() {
-      if (!token) {
-        showLoginPage();
-        return;
-      }
-
+      if (!token) { showLoginPage(); return; }
       try {
-        const res = await fetch(`${API}/groups`, {
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
-
-        if (res.ok) {
-          showAdminPanel();
-        } else {
-          localStorage.removeItem('adminToken');
-          token = null;
-          showLoginPage();
-        }
-      } catch {
-        showLoginPage();
-      }
+        const res = await fetch(`${API}/groups`, { headers: { 'Authorization': `Bearer ${token}` }});
+        if (res.ok) showAdminPanel();
+        else { localStorage.removeItem('adminToken'); token = null; showLoginPage(); }
+      } catch { showLoginPage(); }
     }
 
-    // 登录
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const username = document.getElementById('username').value;
       const password = document.getElementById('password').value;
-
       try {
         const res = await fetch(`${API}/auth/login`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ username, password })
         });
-
         const data = await res.json();
-
         if (data.success) {
           token = data.token;
           localStorage.setItem('adminToken', token);
@@ -463,19 +772,14 @@
         } else {
           document.getElementById('loginError').textContent = data.message;
         }
-      } catch {
-        document.getElementById('loginError').textContent = '登录失败，请重试';
-      }
+      } catch { document.getElementById('loginError').textContent = '登录失败，请重试'; }
     });
 
-    // 退出登录
     function logout() {
       localStorage.removeItem('adminToken');
       token = null;
       showLoginPage();
     }
-
-    // ============ 页面切换 ============
 
     function showLoginPage() {
       document.getElementById('loginPage').style.display = 'flex';
@@ -493,11 +797,9 @@
       item.addEventListener('click', () => {
         document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
         item.classList.add('active');
-
         const page = item.dataset.page;
         document.getElementById('groupsPage').style.display = page === 'groups' ? 'block' : 'none';
         document.getElementById('statsPage').style.display = page === 'stats' ? 'block' : 'none';
-
         if (page === 'stats') loadStats();
       });
     });
@@ -506,26 +808,19 @@
 
     async function loadGroups() {
       try {
-        const res = await fetch(`${API}/groups`, {
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
+        const res = await fetch(`${API}/groups`, { headers: { 'Authorization': `Bearer ${token}` }});
         const data = await res.json();
-
-        if (data.success) {
-          renderGroups(data.data);
-        }
-      } catch (error) {
-        console.error('加载群组失败:', error);
-      }
+        if (data.success) renderGroups(data.data);
+      } catch (error) { console.error('加载群组失败:', error); }
     }
 
     function renderGroups(groups) {
       const grid = document.getElementById('groupGrid');
-
       if (groups.length === 0) {
         grid.innerHTML = `
-          <div class="card" style="grid-column: 1/-1; text-align: center; padding: 60px;">
-            <p style="color: var(--text-light); margin-bottom: 20px;">还没有创建任何群组</p>
+          <div class="card empty-state" style="grid-column: 1/-1;">
+            <div class="empty-icon">📭</div>
+            <p class="empty-text">还没有创建任何群组</p>
             <button class="btn btn-primary" onclick="showCreateGroupModal()">创建第一个群组</button>
           </div>
         `;
@@ -534,62 +829,43 @@
 
       grid.innerHTML = groups.map(group => {
         const daysLeft = group.days_until_expire;
-        let expireClass = 'expire-ok';
-        let expireText = '未设置';
-
+        let expireClass = 'expire-ok', expireText = '未设置';
         if (daysLeft !== null) {
-          if (daysLeft <= 0) {
-            expireClass = 'expire-danger';
-            expireText = '已过期';
-          } else if (daysLeft <= 2) {
-            expireClass = 'expire-warning';
-            expireText = `${daysLeft}天后过期`;
-          } else {
-            expireText = `${daysLeft}天后过期`;
-          }
+          if (daysLeft <= 0) { expireClass = 'expire-danger'; expireText = '已过期'; }
+          else if (daysLeft <= 2) { expireClass = 'expire-warning'; expireText = `${daysLeft}天后过期`; }
+          else { expireText = `${daysLeft}天后过期`; }
         }
-
         const qrUrl = `/q/${group.id}`;
-
         return `
           <div class="group-card">
-            <div class="group-name">${escapeHtml(group.name)}</div>
-            <div class="group-id">ID: ${group.id}</div>
-
+            <div class="group-header">
+              <div>
+                <div class="group-name">${escapeHtml(group.name)}</div>
+                <div class="group-id">ID: ${group.id}</div>
+              </div>
+              <span class="expire-badge ${expireClass}">${expireText}</span>
+            </div>
             <div class="group-stats">
               <div class="stat-item">
                 <div class="stat-value">${group.total_views || 0}</div>
                 <div class="stat-label">总访问</div>
               </div>
             </div>
-
-            <div style="margin-bottom: 15px;">
-              <span class="expire-badge ${expireClass}">${expireText}</span>
-            </div>
-
             <div class="group-actions">
-              <button class="btn btn-primary btn-sm" onclick="showUploadModal('${group.id}', '${escapeHtml(group.name)}')">
-                上传二维码
-              </button>
-              <button class="btn btn-outline btn-sm" onclick="showDetail('${group.id}')">
-                详情
-              </button>
-              <button class="btn btn-danger btn-sm" onclick="deleteGroup('${group.id}')">
-                删除
-              </button>
+              <button class="btn btn-primary btn-sm" onclick="showUploadModal('${group.id}', '${escapeHtml(group.name)}')">上传二维码</button>
+              <button class="btn btn-outline btn-sm" onclick="showDetail('${group.id}')">详情</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteGroup('${group.id}')">删除</button>
             </div>
-
-            <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border);">
-              <p style="font-size: 12px; color: var(--text-light);">访问链接:</p>
-              <code style="font-size: 12px; word-break: break-all;">${window.location.origin}${qrUrl}</code>
-              <button class="btn btn-sm" style="margin-top: 8px; padding: 4px 12px;" onclick="copyLink('${qrUrl}')">复制链接</button>
+            <div class="group-link">
+              <p>访问链接</p>
+              <code>${window.location.origin}${qrUrl}</code>
+              <button class="btn btn-sm btn-outline" onclick="copyLink('${qrUrl}')">复制链接</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    // 创建群组
     function showCreateGroupModal() {
       document.getElementById('createGroupModal').classList.add('show');
       document.getElementById('newGroupId').value = '';
@@ -599,54 +875,29 @@
 
     document.getElementById('createGroupForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-
       const id = document.getElementById('newGroupId').value;
       const name = document.getElementById('newGroupName').value;
       const description = document.getElementById('newGroupDesc').value;
-
       try {
         const res = await fetch(`${API}/groups`, {
           method: 'POST',
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-          },
+          headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({ id, name, description })
         });
-
         const data = await res.json();
-
-        if (data.success) {
-          closeModal('createGroupModal');
-          loadGroups();
-        } else {
-          alert(data.message);
-        }
-      } catch {
-        alert('创建失败，请重试');
-      }
+        if (data.success) { closeModal('createGroupModal'); loadGroups(); }
+        else alert(data.message);
+      } catch { alert('创建失败，请重试'); }
     });
 
-    // 删除群组
     async function deleteGroup(id) {
       if (!confirm('确定要删除这个群组吗？此操作不可恢复。')) return;
-
       try {
-        const res = await fetch(`${API}/groups/${id}`, {
-          method: 'DELETE',
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
-
+        const res = await fetch(`${API}/groups/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` }});
         const data = await res.json();
-
-        if (data.success) {
-          loadGroups();
-        } else {
-          alert(data.message);
-        }
-      } catch {
-        alert('删除失败，请重试');
-      }
+        if (data.success) loadGroups();
+        else alert(data.message);
+      } catch { alert('删除失败，请重试'); }
     }
 
     // ============ 二维码上传 ============
@@ -655,44 +906,32 @@
       currentUploadGroupId = groupId;
       document.getElementById('uploadGroupName').textContent = groupName;
       document.getElementById('uploadQRModal').classList.add('show');
-      document.getElementById('uploadStatus').textContent = '';
+      document.getElementById('uploadStatus').innerHTML = '';
       document.getElementById('qrFileInput').value = '';
     }
 
     document.getElementById('qrFileInput').addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-
       const formData = new FormData();
       formData.append('qrcode', file);
-
       const status = document.getElementById('uploadStatus');
-      status.textContent = '上传中...';
-      status.style.color = 'var(--text-light)';
-
+      status.innerHTML = '<div class="upload-status">上传中...</div>';
       try {
         const res = await fetch(`${API}/qrcode/${currentUploadGroupId}/upload`, {
           method: 'POST',
           headers: { 'Authorization': `Bearer ${token}` },
           body: formData
         });
-
         const data = await res.json();
-
         if (data.success) {
-          status.textContent = '✅ 上传成功！';
-          status.style.color = 'var(--success)';
-          setTimeout(() => {
-            closeModal('uploadQRModal');
-            loadGroups();
-          }, 1000);
+          status.innerHTML = '<div class="upload-status status-success">✅ 上传成功！</div>';
+          setTimeout(() => { closeModal('uploadQRModal'); loadGroups(); }, 1000);
         } else {
-          status.textContent = '❌ ' + data.message;
-          status.style.color = 'var(--danger)';
+          status.innerHTML = `<div class="upload-status status-error">❌ ${data.message}</div>`;
         }
       } catch {
-        status.textContent = '❌ 上传失败，请重试';
-        status.style.color = 'var(--danger)';
+        status.innerHTML = '<div class="upload-status status-error">❌ 上传失败，请重试</div>';
       }
     });
 
@@ -700,38 +939,28 @@
 
     async function loadStats() {
       try {
-        const res = await fetch(`${API}/groups`, {
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
+        const res = await fetch(`${API}/groups`, { headers: { 'Authorization': `Bearer ${token}` }});
         const data = await res.json();
-
         if (data.success) {
           const totalViews = data.data.reduce((sum, g) => sum + (g.total_views || 0), 0);
           const totalGroups = data.data.length;
-
           document.getElementById('statsOverview').innerHTML = `
-            <div class="group-stats">
-              <div class="stat-item">
-                <div class="stat-value">${totalGroups}</div>
-                <div class="stat-label">群组总数</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-value">${totalViews}</div>
-                <div class="stat-label">总访问量</div>
-              </div>
+            <div class="stat-item">
+              <div class="stat-value">${totalGroups}</div>
+              <div class="stat-label">群组总数</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">${totalViews}</div>
+              <div class="stat-label">总访问量</div>
             </div>
           `;
         }
-      } catch (error) {
-        console.error('加载统计失败:', error);
-      }
+      } catch (error) { console.error('加载统计失败:', error); }
     }
 
     // ============ 工具函数 ============
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('show');
-    }
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
 
     function escapeHtml(text) {
       const div = document.createElement('div');
@@ -741,39 +970,34 @@
 
     function copyLink(path) {
       const url = window.location.origin + path;
-      navigator.clipboard.writeText(url).then(() => {
-        alert('链接已复制: ' + url);
-      });
+      navigator.clipboard.writeText(url).then(() => alert('链接已复制: ' + url));
     }
 
     async function showDetail(groupId) {
       try {
         const [infoRes, statsRes, historyRes] = await Promise.all([
           fetch(`${API}/qrcode/${groupId}/info`),
-          fetch(`${API}/stats/${groupId}`, { headers: { 'Authorization': `Bearer ${token}` } }),
-          fetch(`${API}/qrcode/${groupId}/history`, { headers: { 'Authorization': `Bearer ${token}` } })
+          fetch(`${API}/stats/${groupId}`, { headers: { 'Authorization': `Bearer ${token}` }}),
+          fetch(`${API}/qrcode/${groupId}/history`, { headers: { 'Authorization': `Bearer ${token}` }})
         ]);
-
         const info = await infoRes.json();
         const stats = await statsRes.json();
         const history = await historyRes.json();
-
         let content = `
           <div class="form-group">
             <label>群组名称</label>
-            <p><strong>${escapeHtml(info.data?.groupName || '-')}</strong></p>
+            <p style="font-size: 16px; font-weight: 500;">${escapeHtml(info.data?.groupName || '-')}</p>
           </div>
           <div class="form-group">
             <label>访问链接</label>
-            <code>${window.location.origin}/q/${groupId}</code>
+            <code style="display: block; margin-top: 8px;">${window.location.origin}/q/${groupId}</code>
           </div>
         `;
-
         if (stats.success) {
           content += `
             <div class="form-group">
               <label>访问统计</label>
-              <div class="group-stats">
+              <div class="group-stats" style="border: none; padding: 16px 0;">
                 <div class="stat-item">
                   <div class="stat-value">${stats.data.totalViews}</div>
                   <div class="stat-label">总访问</div>
@@ -786,15 +1010,14 @@
             </div>
           `;
         }
-
         if (history.success && history.data.length > 0) {
           content += `
             <div class="form-group">
               <label>最近更新</label>
-              <ul style="list-style: none; padding: 0;">
+              <ul style="list-style: none; padding: 0; margin-top: 12px;">
                 ${history.data.slice(0, 5).map(h => `
-                  <li style="padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px;">
-                    ${new Date(h.uploaded_at).toLocaleString('zh-CN')}
+                  <li style="padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; display: flex; justify-content: space-between; align-items: center;">
+                    <span>${new Date(h.uploaded_at).toLocaleString('zh-CN')}</span>
                     ${h.is_active ? '<span class="expire-badge expire-ok">当前</span>' : ''}
                   </li>
                 `).join('')}
@@ -802,12 +1025,9 @@
             </div>
           `;
         }
-
         document.getElementById('detailContent').innerHTML = content;
         document.getElementById('detailModal').classList.add('show');
-      } catch (error) {
-        console.error('获取详情失败:', error);
-      }
+      } catch (error) { console.error('获取详情失败:', error); }
     }
 
     // 初始化

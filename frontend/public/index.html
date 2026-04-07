@@ -4,97 +4,219 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>微信群二维码管理</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #667eea;
+      --secondary: #764ba2;
+      --accent: #f093fb;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --white: #ffffff;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     }
+
+    /* 主容器 */
     .container {
-      background: white;
-      border-radius: 20px;
-      padding: 60px 40px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-      text-align: center;
-      max-width: 500px;
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
       width: 100%;
     }
-    h1 { color: #333; margin-bottom: 10px; font-size: 28px; }
-    .subtitle { color: #666; margin-bottom: 40px; font-size: 16px; }
-    .feature-list {
-      text-align: left;
-      margin: 30px 0;
-      padding: 0 20px;
+
+    /* 卡片 */
+    .glass-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 50px 40px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
     }
+
+    /* Logo */
+    .logo {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 24px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+
+    /* 标题 */
+    h1 {
+      text-align: center;
+      color: var(--text);
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--text-light);
+      font-size: 16px;
+      margin-bottom: 36px;
+    }
+
+    /* 特性列表 */
+    .features {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
     .feature-item {
       display: flex;
       align-items: center;
-      margin: 15px 0;
-      color: #555;
+      gap: 14px;
+      padding: 16px 20px;
+      background: #f8fafc;
+      border-radius: 12px;
+      transition: all 0.2s ease;
     }
-    .feature-item::before {
-      content: '✓';
-      display: inline-flex;
+
+    .feature-item:hover {
+      background: #f1f5f9;
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 10px;
+      display: flex;
       align-items: center;
       justify-content: center;
-      width: 24px;
-      height: 24px;
-      background: #27ae60;
-      color: white;
-      border-radius: 50%;
-      margin-right: 12px;
-      font-size: 12px;
+      font-size: 20px;
+      flex-shrink: 0;
     }
-    .btn {
-      display: inline-block;
-      padding: 14px 40px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: white;
-      text-decoration: none;
-      border-radius: 30px;
-      font-size: 16px;
+
+    .feature-text {
+      color: var(--text);
+      font-size: 15px;
       font-weight: 500;
-      transition: transform 0.2s, box-shadow 0.2s;
-      margin: 10px;
     }
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+
+    /* 按钮 */
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 32px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: var(--white);
+      text-decoration: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.2s ease;
     }
-    .btn-outline {
-      background: transparent;
-      border: 2px solid #667eea;
-      color: #667eea;
+
+    .btn-primary:hover {
+      opacity: 0.9;
     }
-    .footer {
-      margin-top: 40px;
-      color: #999;
-      font-size: 14px;
+
+    .btn-primary:active {
+      opacity: 0.95;
+    }
+
+    /* 底部提示 */
+    .footer-hint {
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .footer-hint p {
+      color: var(--text-light);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .footer-hint code {
+      background: #f1f5f9;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--primary);
+    }
+
+    /* 响应式 */
+    @media (max-width: 480px) {
+      .glass-card {
+        padding: 36px 24px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .feature-item {
+        padding: 14px 16px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>🎯 微信群二维码管理</h1>
-    <p class="subtitle">一次嵌入，永久有效</p>
+    <div class="glass-card">
+      <!-- Logo -->
+      <div class="logo">🎯</div>
 
-    <div class="feature-list">
-      <div class="feature-item">动态二维码，自动更新展示</div>
-      <div class="feature-item">支持管理多个微信群</div>
-      <div class="feature-item">访问统计，了解扫码热度</div>
-      <div class="feature-item">过期提醒，不再错过更新</div>
+      <!-- 标题 -->
+      <h1>微信群二维码管理</h1>
+      <p class="subtitle">一次嵌入，永久有效</p>
+
+      <!-- 特性列表 -->
+      <div class="features">
+        <div class="feature-item">
+          <div class="feature-icon">🔄</div>
+          <span class="feature-text">动态二维码，自动更新展示</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📁</div>
+          <span class="feature-text">支持管理多个微信群</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📊</div>
+          <span class="feature-text">访问统计，了解扫码热度</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">⏰</div>
+          <span class="feature-text">过期提醒，不再错过更新</span>
+        </div>
+      </div>
+
+      <!-- 主按钮 -->
+      <a href="/admin" class="btn-primary">
+        <span>进入管理后台</span>
+        <span>→</span>
+      </a>
+
+      <!-- 底部提示 -->
+      <div class="footer-hint">
+        <p>访问二维码格式</p>
+        <code>/q/{群组ID}</code>
+      </div>
     </div>
-
-    <a href="/admin" class="btn">进入管理后台</a>
-
-    <p class="footer">
-      访问二维码: <code>/q/{群组ID}</code>
-    </p>
   </div>
 </body>
 </html>

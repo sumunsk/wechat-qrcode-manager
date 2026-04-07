@@ -5,7 +5,8 @@
       "Bash(rm:*)",
       "Bash(taskkill:*)",
       "Bash(tasklist:*)",
-      "Bash(npm run:*)"
+      "Bash(npm run:*)",
+      "WebSearch"
     ]
   }
 }
